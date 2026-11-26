@@ -1,0 +1,63 @@
+1. WING TRAILING-EDGE NOISE  (code: 62 dB at 20 m/s, +40 lg(v/20))
+   BPM TBL-TE, alpha 0, chord 0.15 m, span 0.8 m, theta 90 deg (D_h 1), band 20 Hz-10 kHz
+   v m/s  trip    r m   BPM total  code total   BPM PSD@520  code PSD@520 (dB/Hz)
+      20  trip    0.3      62.0       62.0         30.0         30.4
+      20  trip    0.5      57.6       62.0         25.5         30.4
+      20  trip    1.0      51.6       62.0         19.5         30.4
+      20  clean   0.3      58.6       62.0         15.8         30.4
+      20  clean   0.5      54.2       62.0         11.3         30.4
+      20  clean   1.0      48.1       62.0          5.3         30.4
+      40  trip    0.3      74.7       74.0         39.2         40.1
+      40  trip    0.5      70.3       74.0         34.8         40.1
+      40  trip    1.0      64.2       74.0         28.8         40.1
+      40  clean   0.3      70.4       74.0         25.0         40.1
+      40  clean   0.5      66.0       74.0         20.5         40.1
+      40  clean   1.0      59.9       74.0         14.5         40.1
+      80  trip    0.3      86.2       86.1         47.4         47.9
+      80  trip    0.5      81.7       86.1         42.9         47.9
+      80  trip    1.0      75.7       86.1         36.9         47.9
+      80  clean   0.3      81.1       86.1         35.0         47.9
+      80  clean   0.5      76.7       86.1         30.5         47.9
+      80  clean   1.0      70.6       86.1         24.5         47.9
+   BPM peak band at 20 m/s: 1000 Hz; at 80 m/s: 2520 Hz
+   BPM speed exponent 20->80 m/s: 40.1 lg(v)  (code 40)
+
+1b. Airborne gate range (12 dB gate, tau 0.2 s), lift rotors stopped: code wing PSD vs BPM wing PSD
+    (BPM tripped, chord 0.15 m, span 0.8 m, D_h 1; r = 0.3 m reproduces the code's 62 dB total at 20 m/s)
+    wing model         L_W   20 m/s   40 m/s   60 m/s   80 m/s
+    code (log-normal)   111      347 m    107 m     57 m     38 m
+    BPM r = 0.3 m       111      322 m    102 m     59 m     40 m
+    BPM r = 0.5 m       111      483 m    163 m     95 m     65 m
+    code (log-normal)   130     1729 m    735 m    437 m    304 m
+    BPM r = 0.3 m       130     1667 m    722 m    454 m    322 m
+    BPM r = 0.5 m       130     2224 m   1058 m    686 m    495 m
+
+2. MICROPHONE FLOW NOISE  (code: 55 dB at 20 m/s before windscreen, +40 lg(v/20))
+   Goody 2004 absolute, flush point sensor at x = 0.3 m
+   v m/s  Goody total  code total(no screen)   Goody PSD@520  code PSD@520 (dB/Hz, 6 dB screen)
+      20      103.6           55.0                 67.4           12.8
+      40      113.1           67.0                 73.9           21.8
+      80      121.1           79.1                 78.9           30.9
+   (Goody = wall pressure under the boundary layer of the airframe skin. A microphone
+    outside the boundary layer, e.g. on a strut in clean flow, sees far less; the code's
+    55 dB then needs its own source.)
+
+3. ROTOR NOISE  (code: 75 dB/rotor + 10 lg 4 at 45 m/s tip speed, before ANC)
+   code pre-ANC total at the array: 81.0 dB (unweighted); hub distance 0.86 m
+   Intaratep 2016: ~70 dBA at 1.51 m (4 rotors, 239 mm, ~48 m/s tip, take-off thrust)
+     spherical scaling to 0.86 m: ~75 dBA (A-weighting removes ~16 dB at the 128 Hz BPF, so the unweighted level is higher)
+
+   Airborne gate range (12 dB per-line gate, tau 0.2 s) vs rotor-residue spectrum, rotors on
+   peak Hz  sigma dec   L_W   20 m/s   40 m/s   60 m/s   80 m/s
+      1000     0.50     111      189 m     84 m     45 m     28 m
+       500     0.50     111      202 m     86 m     46 m     29 m
+      2000     0.50     111      198 m     87 m     47 m     30 m
+      2000     0.30     111      203 m     89 m     49 m     32 m
+      1000     0.30     111      166 m     79 m     43 m     27 m
+      1000     0.50     130     1111 m    598 m    354 m    233 m
+       500     0.50     130     1147 m    604 m    356 m    234 m
+      2000     0.50     130     1171 m    620 m    370 m    246 m
+      2000     0.30     130     1242 m    638 m    385 m    261 m
+      1000     0.30     130     1012 m    565 m    337 m    220 m
+   residue PSD at 520 Hz, peak 500 Hz vs 1 kHz: +0.6 dB
+   residue PSD at 520 Hz, peak 2000 Hz vs 1 kHz: -2.0 dB

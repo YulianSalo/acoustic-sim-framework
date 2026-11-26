@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper and this repository (version 1.0.0, tag v1.0.0)."
+type: software
+title: "Simulation code for acoustic detection and localisation of fixed-wing UAVs"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/OWNER/REPO"
+authors:
+  - family-names: Melnyk
+    given-names: Mykhaylo
+    orcid: "https://orcid.org/0000-0002-8593-8799"
+  - family-names: Salo
+    given-names: Yulian
+    orcid: "https://orcid.org/0009-0002-9813-8616"
+  - family-names: Kamisiński
+    given-names: Tadeusz
+    orcid: "https://orcid.org/0000-0002-8580-2402"
+  - family-names: Rubacha
+    given-names: Jarosław
+    orcid: "https://orcid.org/0000-0001-7624-8879"
+keywords:
+  - acoustic detection
+  - UAV
+  - microphone array
+  - bearing-only tracking
+  - outdoor sound propagation
+  - simulation
+references:
+  - type: article
+    title: "Multi-Physics Simulation Framework for Acoustic Detection and Localisation of Fixed-Wing UAVs Using Airborne and Ground-Based Microphone Arrays"
+    authors:
+      - family-names: Melnyk
+        given-names: Mykhaylo
+        orcid: "https://orcid.org/0000-0002-8593-8799"
+      - family-names: Salo
+        given-names: Yulian
+        orcid: "https://orcid.org/0009-0002-9813-8616"
+      - family-names: Kamisiński
+        given-names: Tadeusz
+        orcid: "https://orcid.org/0000-0002-8580-2402"
+      - family-names: Rubacha
+        given-names: Jarosław
+        orcid: "https://orcid.org/0000-0001-7624-8879"
+    notes: "DOI to be added."

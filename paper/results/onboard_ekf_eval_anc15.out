@@ -1,0 +1,12 @@
+L_W=130 dB ANC=15 dB
+seed steps          end  EKF steps  EKF err med / last (m)  |el|>75 share  usable %  steer err deg
+   1   600            -         0         nan /     nan          nan %       0.0        nan
+   2    51    geometric         5           6 /      10          0.0 %      10.0       13.7
+   3   600            -         0         nan /     nan          nan %       0.0        nan
+   4    77    geometric         4          36 /      17          0.0 %       5.3       31.7
+   5   600            -        30         173 /     276        100.0 %       0.3       78.8
+   6   600            -         0         nan /     nan          nan %       0.0        nan
+   7   600            -       271         169 /      22         29.2 %      18.8       25.8
+   8   600            -         0         nan /     nan          nan %       0.0        nan
+   9   600            -         0         nan /     nan          nan %       0.0        nan
+  10   100  acoustic_db        44          55 /       9          0.0 %      23.2       26.0

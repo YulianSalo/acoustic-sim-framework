@@ -1,0 +1,41 @@
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Secrets: copy .env.example to .env and fill it in; never commit .env
+.env
+.env.*
+!.env.example
+.envrc
+
+# Terrain tiles (download separately, see terrain_data/README.md)
+*.hgt
+
+# Demo output of run_poc.py (written to the working directory)
+/*.png
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Generated paper figures (make -C paper figures)
+paper/figures/

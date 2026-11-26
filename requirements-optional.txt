@@ -1,0 +1,6 @@
+# Optional extras for run_poc.py, not needed for the tests or the paper results:
+#   python-dotenv   - load settings from .env (see .env.example)
+#   influxdb-client - live view in Grafana (run_poc.py --output grafana|both; see grafana/README.md)
+-r requirements.txt
+python-dotenv==1.2.4
+influxdb-client==1.48.0

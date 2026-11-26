@@ -1,0 +1,13 @@
+GS and onboard metrics (medians over seeds unless noted)
+| case | GS fix med / p90 m | GS track med / p90 m | NEES | onboard seeds used | usable mean / max % | max usable dist m | steer err ° | el sign % | closest approach m | ends |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 111_cn2e-7 | 151.2 / 211.8 | 50.3 / 156.7 | 1.44 | 0 / 10 | 0.0 / 0.0 | — | — | — | 799 | - 8, geometric 2 |
+| 130_cn2e-7 | 137.4 / 191.9 | 32.9 / 145.8 | 1.46 | 2 / 10 | 3.6 / 18.5 | 313 | 23.3 | 96 | 799 | - 7, acoustic_db 2, geometric 1 |
+| 130_stopped_cn2e-7 | 132.3 / 194.5 | 34.3 / 147.9 | 1.56 | 10 / 10 | 13.5 / 55.8 | 1390 | 38.5 | 90 | 753 | - 6, acoustic_db 4 |
+
+Effective per-line SNR 10 lg(N Σ s_n) (dB), median per true-distance bin (gate 12 dB)
+| case | 0-200 m | 200-500 m | 500-1000 m | 1000-2000 m | 2000-10000 m |
+|---|---|---|---|---|---|
+| 111_cn2e-7 | -7.7 | -12.2 | -21.4 | -29.5 | -43.5 |
+| 130_cn2e-7 | 11.3 | 4.4 | -2.7 | -10.8 | -24.3 |
+| 130_stopped_cn2e-7 | 16.5 | 11.3 | 4.9 | -0.2 | -12.9 |

@@ -1,0 +1,6 @@
+# Core dependencies (Python >= 3.11). Versions pinned to the environment used for the paper
+# (Python 3.13.7, macOS arm64). Optional extras: requirements-optional.txt.
+numpy==2.4.3
+scipy==1.17.1
+matplotlib==3.10.8
+pytest==9.1.1

@@ -1,0 +1,37 @@
+Source 50 ± 1.5 m/s, GS sigma_a 10 m/s², 111 dB, 120 s, steps after 10 s pooled over 10 seeds (N = 4961); mean speed 50.1 m/s; path 5.5 km per seed
+
+| All | time share | err med / p90 (m) | NEES mean | along-track med (m, < 0 = lag) | |cross| med (m) |
+|---|---|---|---|---|---|
+| all | 100 % | 99 / 205 | 3.3 | -40 | 68 |
+
+| Distance from station centroid | time share | err med / p90 (m) | NEES mean | along-track med (m, < 0 = lag) | |cross| med (m) |
+|---|---|---|---|---|---|
+| 0–0.5 km | 16 % | 69 / 192 | 6.1 | -13 | 49 |
+| 0.5–1 km | 46 % | 92 / 198 | 2.2 | -27 | 71 |
+| 1–1.5 km | 30 % | 115 / 204 | 3.3 | -59 | 75 |
+| 1.5–2 km | 8 % | 131 / 278 | 3.5 | -99 | 66 |
+| 2–3 km | 0 % | — | — | — | — |
+| > 3 km | 0 % | — | — | — | — |
+
+| Station hull | time share | err med / p90 (m) | NEES mean | along-track med (m, < 0 = lag) | |cross| med (m) |
+|---|---|---|---|---|---|
+| inside | 88 % | 93 / 196 | 3.2 | -30 | 68 |
+| outside | 12 % | 149 / 265 | 4.1 | -116 | 64 |
+
+| Manoeuvre (|a_lat| > 1 m/s²) | time share | err med / p90 (m) | NEES mean | along-track med (m, < 0 = lag) | |cross| med (m) |
+|---|---|---|---|---|---|
+| straight | 33 % | 52 / 173 | 1.5 | -10 | 40 |
+| turning | 67 % | 115 / 219 | 4.2 | -56 | 80 |
+
+| Seed | err med (m) | NEES mean | outside hull | turning | along med (m) | path km |
+|---|---|---|---|---|---|---|
+| 1 | 83 | 1.8 | 0 % | 63 % | -42 | 6.0 |
+| 2 | 136 | 6.7 | 0 % | 97 % | -104 | 5.9 |
+| 3 | 95 | 2.1 | 11 % | 55 % | -14 | 5.8 |
+| 4 | 35 | 0.2 | 0 % | 100 % | -22 | 0.7 |
+| 5 | 147 | 8.8 | 13 % | 75 % | -52 | 6.1 |
+| 6 | 75 | 1.5 | 8 % | 52 % | -26 | 6.0 |
+| 7 | 141 | 3.2 | 27 % | 82 % | -65 | 6.0 |
+| 8 | 48 | 1.8 | 0 % | 46 % | -10 | 5.9 |
+| 9 | 59 | 2.0 | 43 % | 56 % | -28 | 6.1 |
+| 10 | 104 | 1.7 | 4 % | 80 % | -37 | 6.2 |

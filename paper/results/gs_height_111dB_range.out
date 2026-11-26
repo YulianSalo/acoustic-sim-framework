@@ -1,0 +1,45 @@
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; cycles after 10 s: 985
+prior: 150-250 m AGL, std 28.9 m (go/no-go reference)
+true source height span per seed (m): 1:75, 2:34, 3:66, 4:57, 5:67, 6:83, 7:57, 8:51, 9:46, 10:65
+
+station measurements (all stations, all cycles)
+  elevation (deg)          median   7.0  p10   4.0  p90  16.2
+  random sigma_el (deg)    median  4.56  p90 41.31
+  atmos. bias C (deg)      median +0.86  p10 -7.07  p90 +6.66
+  atmos. bias D (deg)      median -0.00  p10 -4.24  p90 +1.97
+    el  0-10 deg: n  3564  sigma_rand med  8.34  bias C med +2.17  bias D med +0.16
+    el 10-20 deg: n  1079  sigma_rand med  0.72  bias C med -0.48  bias D med -0.36
+    el 20-40 deg: n   234  sigma_rand med  0.12  bias C med -0.47  bias D med -0.22
+    el 40-90 deg: n    48  sigma_rand med  0.03  bias C med +0.33  bias D med +0.04
+
+height error (m), all seeds after warm-up: |error| median / p90; filtered std median
+case  snapshot(fused)      filtered (Kalman)    kf std   frac |err|<PRIOR_STD
+  A       9.5 /   27.5        8.7 /   20.5         6.9    0.97
+  B      10.6 /   29.7        9.3 /   22.9         6.8    0.97
+  C      31.7 /   94.0       31.9 /   82.2         6.7    0.46
+  D      15.7 /   42.6       13.7 /   35.4         6.8    0.81
+  B1     10.9 /   31.6       11.1 /   25.6         7.3    0.94
+  B2     16.9 /   56.8       14.9 /   41.8         8.2    0.79
+
+filtered |error| median (m) vs distance to the nearest station (m)
+  case     0-250    250-500    500-750    750-1000  1000-1500  1500-5000 
+  A          17.7        9.8        8.0        8.0       15.7        nan 
+  B          15.0       10.7       10.3       10.0       12.4        nan 
+  C          41.4       31.6       24.9       36.3       37.4        nan 
+  D          21.3       13.6       14.0       16.4       17.6        nan 
+  B1         20.1        9.3       10.1       10.6       13.9        nan 
+  B2         22.1       12.9       11.9       20.0       31.9        nan 
+  n            56        187        261        332        149          0 
+  (this table: snapshot fused error, not filtered)
+
+per seed, filtered |error| median (m): case A / B / C / D
+  seed  1  AGL   164 m      9.0 /    6.6 /   24.0 /    8.7
+  seed  2  AGL   231 m     12.3 /   10.6 /   21.9 /   23.5
+  seed  3  AGL   230 m      7.1 /   11.7 /   69.1 /   13.9
+  seed  4  AGL   248 m     10.5 /    6.7 /   66.2 /   20.6
+  seed  5  AGL   202 m     15.3 /   13.5 /   23.8 /   15.0
+  seed  6  AGL   187 m     13.2 /   12.9 /   39.2 /    9.1
+  seed  7  AGL   228 m      6.9 /    7.6 /   13.9 /   14.2
+  seed  8  AGL   182 m      9.2 /    8.6 /   48.2 /   13.3
+  seed  9  AGL   210 m      4.6 /   13.4 /   43.9 /   16.9
+  seed 10  AGL   233 m      7.6 /    6.0 /   26.2 /    7.2

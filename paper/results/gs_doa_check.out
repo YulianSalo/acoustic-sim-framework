@@ -1,0 +1,36 @@
+source 40 m/s, lines [405, 607, 708, 810, 911, 1012, 1113, 1214, 1315, 1518, 1821] Hz
+station triangle arm 0.230 m, spacing 0.398 m, alias-free below 431 Hz
+PART 1. Station triangle (arm 0.23 m, spacing 0.40 m): Bartlett PSL, look el 5/10/20 deg, az 0..345
+   f Hz   main-lobe excl.   PSL median   PSL worst   (0 dB = a lobe as high as the true direction)
+    405       60 deg          -1.8        -1.4
+    607       49 deg          -0.0        -0.0
+    708       42 deg          -0.0        -0.0
+    810       37 deg          -0.0        -0.0
+    911       32 deg          -0.0        -0.0
+   1012       29 deg          -0.0        -0.0
+   1113       27 deg          -0.0        -0.0
+   1214       24 deg          -0.0        -0.0
+   1315       23 deg          -0.0        -0.0
+   1518       19 deg          -0.0        -0.0
+   1821       16 deg          -0.0        -0.0
+  4-line SNR-weighted sum (lines [607, 1214, 1012, 1518] Hz, weights at 1 km): PSL median -0.2 dB, worst -0.1 dB
+PART 2. Station per-line SNR and the code's sigma vs horizontal range (L_W 111 dB, free field)
+   range m   el deg   combined SNR dB   best line dB   code sigma deg (floor 0.5)   unclamped CRB deg
+      100    62.9        49.9            42.6            0.50                     0.022
+      300    33.0        45.0            37.8            0.50                     0.039
+      600    18.0        39.0            32.1            0.50                     0.081
+     1000    11.0        33.4            27.0            0.50                     0.162
+     1500     7.4        28.1            22.5            0.50                     0.315
+     2000     5.6        24.0            18.9            0.54                     0.539
+     3000     3.7        17.4            13.1            1.28                     1.280
+     4000     2.8        12.2             8.3            2.58                     2.578
+     5000     2.2         7.7             4.1            4.68                     4.685
+PART 3. Monte Carlo: estimate_doa_lines on the station triangle (Bartlett, N = 1, 4 best lines), L_W 111 dB
+   range m   comb. SNR dB   code sigma deg   MC az RMSE deg   MC median |err| deg   outliers > 10 deg   RMSE without outliers
+      300        45.0          0.50            0.58               0.47              0.0 %              0.58
+      600        39.0          0.50            0.58               0.47              0.0 %              0.58
+     1000        33.4          0.50            0.60               0.47              0.0 %              0.60
+     1500        28.1          0.50            0.74               0.54              0.0 %              0.74
+     2000        24.0          0.54            0.92               0.66              0.0 %              0.92
+     3000        17.4          1.28            1.82               1.27              0.0 %              1.82
+     4000        12.2          2.58           28.56               2.60              6.0 %              3.54
