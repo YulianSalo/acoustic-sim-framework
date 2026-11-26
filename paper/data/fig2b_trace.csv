@@ -1,4 +1,7 @@
-# f_Hz,amp: upper envelope of [6] Fig. 2b (Zaritskyi & Ponomarenko 2025, p. 391), |FFT| units 0-8000; page 5 rendered 3889 px wide (PDFKit); axes calibrated on ticks (x 0/3000 Hz at px 122.5/1220.5, y 0/8000 at px 848.0/90.5 of the crop 2250,3950); trace = top pixel with b-r>25 per column
+# Source: Zaritskyi, O. V., Ponomarenko, O. V. (2025). Intelligent Analysis of Sound Patterns of Unmanned Aerial Vehicle Engines
+# in the Tasks of C-UAS Systems Development. International Journal of Computing, 24(2), 387-396. https://doi.org/10.47839/ijc.24.2.4023
+# Values digitised by the authors of this repository from Fig. 2b; cite the original article when you use them.
+# f_Hz,amp: upper envelope of Fig. 2b (p. 391), |FFT| units 0-8000; page 5 rendered 3889 px wide (PDFKit); axes calibrated on ticks (x 0/3000 Hz at px 122.5/1220.5, y 0/8000 at px 848.0/90.5 of the crop 2250,3950); trace = top pixel with b-r>25 per column
 -6.8,73.9
 -4.1,116.2
 -1.4,116.2

@@ -41,6 +41,9 @@ method evaluated in the paper.
 Python ≥ 3.11 (the paper results were produced with Python 3.13.7 on macOS arm64).
 
 ```bash
+git clone https://github.com/YulianSalo/acoustic-sim-framework.git
+cd acoustic-sim-framework
+git checkout v1.0.0                        # the code state used for the paper
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt            # numpy, scipy, matplotlib, pytest (pinned)

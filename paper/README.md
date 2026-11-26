@@ -177,3 +177,5 @@ change individual runs; the statistics should agree.
 | `fig8_plot.py` | plot step of `fig8_mc.py` |
 | `data/fig2b_trace.csv` | spectrum digitised from Zaritskyi & Ponomarenko (2025), Fig. 2b (calibration in the header) |
 | other `*.py` | one script per figure, table or check (see the tables above; each has a docstring with inputs, outputs and run time) |
+
+**Third-party data.** `data/fig2b_trace.csv` holds values digitised by us from Fig. 2b of Zaritskyi, O. V., Ponomarenko, O. V. (2025), *Intelligent Analysis of Sound Patterns of Unmanned Aerial Vehicle Engines in the Tasks of C-UAS Systems Development*, International Journal of Computing, 24(2), 387–396, <https://doi.org/10.47839/ijc.24.2.4023>. The figure itself is not reproduced. Cite the original article when you use these values; they are not covered by the MIT licence of the code.
