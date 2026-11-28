@@ -2,7 +2,7 @@
 
 Monte Carlo of estimate_doa_lines (pyramid array, Bartlett, N = 1) in the coloured noise of
 NoiseSpectrumModel at 40 m/s, against the combined per-line SNR (10·lg Σ s_n, per microphone per
-5 Hz bin, the quantity logged as snr_line_log). Lines: [6] Fig. 2b orders 4/6/8/12 at
+5 Hz bin, the quantity logged as snr_line_log). Lines: [3] Fig. 2b orders 4/6/8/12 at
 347/520/694/1041 Hz with relative amplitudes 0.66/1.00/0.46/0.80 (power ∝ amplitude²).
 Reports 3-D angular RMSE, outlier share (error > 10°) and azimuth RMSE vs the CRB (doa_crb).
 The gate is the lowest combined SNR where outliers are ≤ 5 % and RMSE_az ≤ 1.5·CRB_az.

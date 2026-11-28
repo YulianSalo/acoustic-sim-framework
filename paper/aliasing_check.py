@@ -12,7 +12,7 @@ Part 2. Monte Carlo of ``estimate_doa_lines`` (Bartlett, N = 1, coloured noise o
         NoiseSpectrumModel at 40 m/s, rotors on), random azimuth, el 5 and 20 deg, 300 trials:
         all lines vs only lines < 606 Hz vs only lines < 429 Hz, at the SAME source and range
         (the subset drops lines, so its combined SNR is lower). Outliers = error > 10 deg.
-Line sets: A = four lines of [6] Fig. 2b (347/520/694/1041 Hz, the set of onboard_gate.py);
+Line sets: A = four lines of [3] Fig. 2b (347/520/694/1041 Hz, the set of onboard_gate.py);
         B = the model's PistonEngineSignature at 39 m/s (11 shaft-order lines 391-1758 Hz).
 
 Output: tables on stdout (reference copy: results/aliasing_check.out). Run time ≈ 70 s:
@@ -38,7 +38,7 @@ from acoustic_tracking.sound_source.models.piston_fixed_wing import PistonEngine
 OFF = array_offsets()
 M = len(OFF)
 SETS = {
-    "A [6] Fig.2b": (np.array([347.0, 520.0, 694.0, 1041.0]), np.array([0.66, 1.00, 0.46, 0.80]) ** 2),
+    "A [3] Fig.2b": (np.array([347.0, 520.0, 694.0, 1041.0]), np.array([0.66, 1.00, 0.46, 0.80]) ** 2),
     # code signature at 39 m/s: line weights (power share) of PistonEngineSignature
     "B code sig.": tuple(np.array(c) for c in zip(*PistonEngineSignature().spectral_lines(39.0))),
 }

@@ -37,7 +37,7 @@ from acoustic_tracking.sensing.noise_spectrum import NoiseSpectrumModel  # noqa:
 from acoustic_tracking.sensing.simulated_sensor import estimate_doa_lines  # noqa: E402
 
 M = len(MIC_OFFSETS)
-FREQS = (347.0, 520.0, 694.0, 1041.0)        # shaft orders 4, 6, 8, 12 of [6] Fig. 2b
+FREQS = (347.0, 520.0, 694.0, 1041.0)        # shaft orders 4, 6, 8, 12 of [3] Fig. 2b
 WIND = 5.0
 BIN = 5.0
 

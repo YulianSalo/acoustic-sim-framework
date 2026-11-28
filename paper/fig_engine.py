@@ -1,6 +1,6 @@
 """Paper Fig. 2 (engine fingerprint) and Fig. 10 (model spectrogram at a ground station).
 
-Fig. 2  (a) Spectrum of the target recorded on the flight path, digitised from [6] Fig. 2b
+Fig. 2  (a) Spectrum of the target recorded on the flight path, digitised from [3] Fig. 2b
         (data/fig2b_trace.csv; upper envelope, |FFT| units), with the model's shaft-order lines at
         the recording's 5185 rpm (f_shaft 86.4 Hz); model line heights = the digitised amplitudes
         in ``PFW_SHAFT_ORDER_AMPS`` (weights = amp², sum 1).
@@ -14,7 +14,7 @@ Fig. 10 Model spectrogram at one ground station (5 m AGL, at rest) for a straigh
         Free field (no ground effect, terrain, turbulence, wind), lines only (no noise). This is a
         model, not a recording.
 
-[6] Zaritskyi & Ponomarenko (2025), Fig. 2b.
+[3] Zaritskyi & Ponomarenko (2025), Fig. 2b.
 
 Input:   data/fig2b_trace.csv
 Outputs: figures/fig_engine_fingerprint.{png,pdf}, figures/fig_engine_spectrogram.{png,pdf}
@@ -45,7 +45,7 @@ from acoustic_tracking.sound_source.models.piston_fixed_wing import (  # noqa: E
     PFW_N_CYL, PFW_SHAFT_ORDER_AMPS, PFW_SHAFT_ORDERS, PistonEngineSignature)
 
 OUT = common.FIGURES
-F_SHAFT_REC = 86.4      # Hz, comb spacing of [6] Fig. 2b, 5185 rpm
+F_SHAFT_REC = 86.4      # Hz, comb spacing of [3] Fig. 2b, 5185 rpm
 
 
 def gs_alias_hz() -> float:
@@ -58,7 +58,7 @@ def fig_fingerprint() -> None:
     tr = np.loadtxt(common.DATA / "fig2b_trace.csv", delimiter=",")
     eng = PistonEngineSignature()
     fig, (ax, bx) = plt.subplots(1, 2, figsize=(10.0, 4.0), gridspec_kw={"width_ratios": [1.35, 1]})
-    ax.plot(tr[:, 0], tr[:, 1], color="C0", lw=0.6, label="[6] Fig. 2b, digitised (envelope)")
+    ax.plot(tr[:, 0], tr[:, 1], color="C0", lw=0.6, label="[3] Fig. 2b, digitised (envelope)")
     for k, (m, a) in enumerate(zip(PFW_SHAFT_ORDERS, PFW_SHAFT_ORDER_AMPS)):
         f = m * F_SHAFT_REC
         ax.plot([f, f], [0, a], color="C3", lw=1.6, label="Model lines (shaft orders), 5185 rpm" if k == 0 else None)
@@ -68,8 +68,8 @@ def fig_fingerprint() -> None:
     ax.set_xlim(0, 3000)
     ax.set_ylim(0, 9200)
     ax.set_xlabel("Frequency (Hz)")
-    ax.set_ylabel("Amplitude ([6] Fig. 2b units, |FFT|)")
-    ax.set_title("(a) Recorded spectrum [6] and model lines", fontsize=10)
+    ax.set_ylabel("Amplitude ([3] Fig. 2b units, |FFT|)")
+    ax.set_title("(a) Recorded spectrum [3] and model lines", fontsize=10)
     ax.legend(fontsize=7, loc="upper right")
     ax.grid(alpha=0.3)
     v = np.linspace(30.0, 50.0, 201)
@@ -83,7 +83,7 @@ def fig_fingerprint() -> None:
     bx.axhline(fa, color="k", ls="--", lw=1, label=f"GS alias limit c/(2d) = {fa:.0f} Hz")
     bx.set_xlabel("Target airspeed (m s⁻¹)")
     bx.set_ylabel("Line frequency (Hz)")
-    bx.set_title("(b) Model lines vs airspeed (rpm map: assumption)", fontsize=10)
+    bx.set_title("(b) Model lines vs airspeed (rpm map)", fontsize=10)
     bx.text(30.5, 2150, "5000 rpm below 35 m s⁻¹,\n6500 rpm above 42 m s⁻¹ (clipped)", fontsize=7)
     bx.set_ylim(250, 2400)
     bx.legend(fontsize=7, loc="upper left", bbox_to_anchor=(0.0, 0.88))
@@ -101,6 +101,7 @@ def fig_spectrogram(lw: float = 111.0, v: float = 40.0, h: float = 200.0, miss: 
     vel = np.array([v, 0.0, 0.0])
     path = lambda t: np.array([v * t, miss, h])  # noqa: E731  closest point at t = 0
     T, p = D.isa(D.GROUND_ASL + 0.5 * h)
+    rh = D.humidity(D.GROUND_ASL + 0.5 * h)
     t_rx = np.arange(-60.0, 60.0 + 1e-9, 0.2)
     F = np.zeros((len(lines), len(t_rx)))
     L = np.zeros((len(lines), len(t_rx)))
@@ -113,7 +114,7 @@ def fig_spectrogram(lw: float = 111.0, v: float = 40.0, h: float = 200.0, miss: 
         for i, (f, wgt) in enumerate(lines):
             F[i, j] = f * dop
             L[i, j] = (lw + 10 * math.log10(wgt) - 10 * math.log10(4 * math.pi * r * r)
-                       - absorption_coefficient(f, T, D.RH, p) * r + 10 * math.log10(amp))
+                       - absorption_coefficient(f, T, rh, p) * r + 10 * math.log10(amp))
     from matplotlib.collections import LineCollection
     fig, ax = plt.subplots(figsize=(7.0, 4.0))
     norm = plt.Normalize(L.max() - 35, L.max())

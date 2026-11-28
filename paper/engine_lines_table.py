@@ -1,11 +1,11 @@
 """Paper Table "lines": engine lines of the target model.
 
 From ``piston_fixed_wing``: shaft orders ``PFW_SHAFT_ORDERS``, relative amplitudes
-``PFW_SHAFT_ORDER_AMPS`` (digitised from [6] Fig. 2b), weights w_m = a_m² / Σ a_k², line
+``PFW_SHAFT_ORDER_AMPS`` (digitised from [3] Fig. 2b), weights w_m = a_m² / Σ a_k², line
 frequencies at the recording's 5185 rpm (f_shaft 86.4 Hz) and from
 ``PistonEngineSignature.spectral_lines`` at the limits of the scenario target speed (39 / 42 m/s).
 
-[6] Zaritskyi & Ponomarenko (2025), Fig. 2b.
+[3] Zaritskyi & Ponomarenko (2025), Fig. 2b.
 
 Output: markdown table on stdout. Run time < 1 s:
   python paper/engine_lines_table.py

@@ -145,8 +145,9 @@ The scripts set the paper values explicitly; `SimConfig()` defaults differ in so
 `gs_tracker_eval.py`, `gs_height.py` and `gs_speed_diag.py` leave ANC at the default; at 111 dB the
 ground-station results do not depend on it (per-seed values identical to the ANC 5 dB runs of
 `sensitivity_runs.py`, case `base_111`). The free-field scripts (`airborne_range_spectral.py` and
-its users) use a fixed ISA atmosphere (ground 500 m ASL, path 175 m above it, RH 70 %), not the
-scenario humidity profile.
+its users) use the scenario atmosphere (`AtmosphericProfile` defaults: ISA, RH = 60 % · exp(−z / 2000 m))
+at 675 m ASL (ground 500 m ASL, path 175 m above it: 42.8 % RH); `fig_absorption.py` panel (b) uses
+500 m ASL (47 % RH), as panel (a). Up to v1.0.0 they used a fixed RH of 70 %.
 
 ## Analysis-only overrides
 

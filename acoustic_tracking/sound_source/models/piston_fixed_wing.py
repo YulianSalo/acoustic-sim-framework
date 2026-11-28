@@ -1,14 +1,14 @@
-"""Engine acoustic signatures for fixed-wing UAVs with a piston engine (calibration source: Zaritskyi & Ponomarenko 2025, [6]).
+"""Engine acoustic signatures for fixed-wing UAVs with a piston engine (calibration source: Zaritskyi & Ponomarenko 2025, [3]).
 
 Models (dataclasses; ``spectral_lines(source_speed)`` -> list of (freq_Hz, weight), sum 1):
 - ``EngineSignature``: generic single-cylinder 2-stroke (small recon UAV): f0 80-100 Hz
   over 30-120 m/s, 5 harmonics, resonance weight 0.50.
 - ``PistonEngineSignature(EngineSignature)``: 4-cylinder 2-stroke (MD 550) of Zaritskyi &
-  Ponomarenko, IJC 24(2) 2025, pp. 387-396 ([6]). Shaft-order lines f_m = m * n / 60
+  Ponomarenko, IJC 24(2) 2025, pp. 387-396 ([3]). Shaft-order lines f_m = m * n / 60
   (n = shaft rpm; firing f0 = N_cyl * n / 60 = 333.3-433.3 Hz for 5000-6500 rpm over
   35-42 m/s), m in ``PFW_SHAFT_ORDERS``, intensity weights = amplitude² of the lines
-  digitised from [6] Fig. 2b. No resonance
-  cluster ([6] shows none). ``cylinder_tones(n_rpm)`` returns [6] eq. 1 lines directly.
+  digitised from [3] Fig. 2b. No resonance
+  cluster ([3] shows none). ``cylinder_tones(n_rpm)`` returns [3] eq. 1 lines directly.
 
 Spectrum (``EngineSignature``): f0 is linear in airspeed between (v_min, f0_min) and
 (v_max, f0_max), clipped to that range. Harmonics n * f0 carry weight 1/sqrt(n). A Gaussian
@@ -62,7 +62,7 @@ PFW_S_STROKE: int   = 2        # 2-stroke
 PFW_V_MIN:   float = 35.0     # m/s (~125 km/h low cruise)
 PFW_V_MAX:   float = 42.0     # m/s (~150 km/h max cruise)
 PFW_N_HARMONICS: int = 4      # k = 1,2,3,4 per paper Table 3 (unused by the shaft-order lines)
-# Shaft-order lines from [6] Fig. 2b (recording on the flight path, n ≈ 5185 rpm: comb
+# Shaft-order lines from [3] Fig. 2b (recording on the flight path, n ≈ 5185 rpm: comb
 # spacing 86.4 Hz, least squares). Digitised from the page render (axes calibrated on the tick
 # marks: ±3 Hz, ±12 units of 8000); y axis = linear |FFT| magnitude of the ±1 waveform
 # (Fig. 1a), so the amplitudes are pressure amplitudes and the intensity weight is amp².
@@ -188,11 +188,11 @@ class EngineSignature:
 
 @dataclass
 class PistonEngineSignature(EngineSignature):
-    """Spectral signature of the Class-2 piston-engine UAV (MD 550, 4-cyl 2-stroke, 37 kW; [6]).
+    """Spectral signature of the Class-2 piston-engine UAV (MD 550, 4-cyl 2-stroke, 37 kW; [3]).
 
     Lines: shaft orders f_m = m·n/60, n = 60·f₀/N_cyl from the airspeed (f₀ = firing
     frequency, 333–433 Hz for 5000–6500 rpm over 35–42 m/s, clipped). Intensity weights:
-    amp² of the [6] Fig. 2b lines (``PFW_SHAFT_ORDERS`` / ``PFW_SHAFT_ORDER_AMPS``),
+    amp² of the [3] Fig. 2b lines (``PFW_SHAFT_ORDERS`` / ``PFW_SHAFT_ORDER_AMPS``),
     normalised to sum 1; the same weights at every rpm (one recording). No resonance cluster.
 
     Inherited resonance / harmonic fields are not used by ``spectral_lines``.

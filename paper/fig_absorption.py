@@ -3,8 +3,8 @@
 (a) ISO 9613-1 absorption coefficient α(f) (``atmosphere.absorption_coefficient``) at 500 m ASL
     (ISA: 11.8 °C, scenario humidity profile 47 % RH) and at 30 / 80 % RH; shaded: engine-line band
     at 39–42 m/s (390–1950 Hz).
-(b) Received level of each engine line in free field (spreading + absorption, ``lines_at``;
-    L_W 111 dB, 40 m/s lines) against distance, with the noise in one 5 Hz bin at 607 Hz:
+(b) Received level of each engine line in free field (spreading + absorption, ``lines_at`` at the
+    same 500 m ASL and scenario humidity as (a); L_W 111 dB, 40 m/s lines) against distance, with the noise in one 5 Hz bin at 607 Hz:
     ground station (pink ambient, wind at 5 m, 15 dB windscreen on the wind part) and airborne
     array at 80 m/s (rotors on, ANC 5 dB; rotors stopped).
 
@@ -60,8 +60,8 @@ def main():
     ax.legend(fontsize=7)
 
     r = np.logspace(np.log10(100), np.log10(8000), 120)
-    lv = np.array([[db(i) for _, i in lines_at(x, 111.0)] for x in r])      # (R, L)
-    fr = [fq for fq, _ in lines_at(1000.0, 111.0)]
+    lv = np.array([[db(i) for _, i in lines_at(x, 111.0, h_asl=z)] for x in r])      # (R, L)
+    fr = [fq for fq, _ in lines_at(1000.0, 111.0, h_asl=z)]
     cmap = plt.get_cmap("viridis")
     for k, (m, fq) in enumerate(zip(PFW_SHAFT_ORDERS, fr)):
         bx.plot(r / 1000, lv[:, k], color=cmap(k / (len(fr) - 1)), lw=1,
@@ -87,7 +87,7 @@ def main():
     print(f"500 m ASL: T {T - 273.15:.1f} C, RH {rh0:.0f} %; noise per bin at 607 Hz: GS {n_gs:.1f}, "
           f"airborne on {n_on:.1f}, stopped {n_st:.1f} dB")
     for x in (500, 1000, 2000, 4000):
-        lv1 = [db(i) for _, i in lines_at(float(x), 111.0)]
+        lv1 = [db(i) for _, i in lines_at(float(x), 111.0, h_asl=z)]
         k = int(np.argmax(lv1))
         print(f"{x} m: strongest line m={PFW_SHAFT_ORDERS[k]} {lv1[k]:.1f} dB; order 4 {lv1[0]:.1f}, order 18 {lv1[-1]:.1f}")
 

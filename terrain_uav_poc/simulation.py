@@ -77,14 +77,14 @@ class SimConfig:
     gs_spacing: float = 2000.0          # m
     sep_min: float = 1000.0             # m — follower start distance from source start (min)
     sep_max: float = 3000.0             # m — follower start distance from source start (max)
-    # Source (target) motion: cruise 140-150 km/h (Zaritskyi & Ponomarenko 2025, [6]) and a
+    # Source (target) motion: cruise 140-150 km/h (Zaritskyi & Ponomarenko 2025, [3]) and a
     # coordinated-turn path with bounded bank (trajectory.build_turn_limited_path).
     source_speed_min: float = 39.0      # m/s
     source_speed_max: float = 42.0      # m/s
     source_speed_var: float = 0.05      # ± fraction, slow sinusoidal variation
     source_max_bank_deg: float = 30.0   # deg -> lateral accel <= g·tan(30°) = 5.7 m/s²
     # Source base altitude AGL (drawn once; ±20 % slow variation, source_altitude_factory).
-    # [6]: ~200 m in the target area (this scenario), 700-2000 m on the route.
+    # [3]: ~200 m in the target area (this scenario), 700-2000 m on the route.
     source_agl_min: float = 150.0       # m
     source_agl_max: float = 250.0       # m
     # Atmospheric model parameters

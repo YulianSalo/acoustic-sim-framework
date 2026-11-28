@@ -1,4 +1,4 @@
-"""Shaft-order engine lines from [6] Fig. 2b (Zaritskyi & Ponomarenko 2025)."""
+"""Shaft-order engine lines from [3] Fig. 2b (Zaritskyi & Ponomarenko 2025)."""
 from __future__ import annotations
 
 import numpy as np
@@ -7,7 +7,7 @@ import pytest
 from acoustic_tracking.sound_source.models import piston_fixed_wing as pfw
 
 SIG = pfw.PistonEngineSignature
-# [6] Fig. 2b peak frequencies (Hz), digitised, for the kept shaft orders; least-squares
+# [3] Fig. 2b peak frequencies (Hz), digitised, for the kept shaft orders; least-squares
 # shaft rate 86.41 Hz = 5185 rpm (residuals <= 6 Hz: digitising)
 FIG2B_HZ = (347.1, 516.3, 603.6, 685.5, 781.0, 860.1, 952.9, 1037.5, 1122.1, 1299.4, 1555.9)
 

@@ -189,11 +189,11 @@ def plot_profiles(terrain: TerrainModel, res: SimResult, cfg: SimConfig):
     n_gs = res.ground_stations.shape[0]
     colors = plt.cm.Set2(np.linspace(0, 1, n_gs))
     for i in range(n_gs):
-        axes[6].plot(t, gs_int_db[:, i], lw=1.2, color=colors[i], label=f"GS{i}")
-    axes[6].plot(t, db_int, "k--", lw=1, alpha=0.6, label="Follower")
-    axes[6].set_ylabel("Station Intensity (dB)")
-    axes[6].legend(fontsize=7, ncol=min(n_gs + 1, 4))
-    axes[6].grid(True, alpha=0.3)
+        axes[3].plot(t, gs_int_db[:, i], lw=1.2, color=colors[i], label=f"GS{i}")
+    axes[3].plot(t, db_int, "k--", lw=1, alpha=0.6, label="Follower")
+    axes[3].set_ylabel("Station Intensity (dB)")
+    axes[3].legend(fontsize=7, ncol=min(n_gs + 1, 4))
+    axes[3].grid(True, alpha=0.3)
 
     # Speed (source + follower)
     axes[7].plot(t, res.src_speed_log, "b-", lw=1.5, label="Source speed")
